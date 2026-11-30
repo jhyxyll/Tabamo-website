@@ -28,7 +28,7 @@ nav,
 }
 
 h1 {
-  font-size: 34px;
+  font-size: 35px;
   line-height: 1.3;
 }
 
@@ -38,24 +38,41 @@ h2 {
 
 h3 {
   margin-top: 0;
-  font-size: 20px;
+  font-size: 26px;
 }
 
 /* Header and footer */
 header,
 footer {
   padding: 24px;
-  background-color: #E8D8C3;
+  background-color: #c1a989;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 20px;
 }
 
-/* Bakery name in the header */
-.business-name {
-  margin: 0 0 16px;
-  font-size: 28px;
-  font-weight: bold;
+/* Logo and bakery name */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+ 
+.brand .business-name {
+  margin: 0;
+  font-size: 37px;
+  font-weight: 600;
+  color: #3E2A1F;
+}
+ 
+/* Business logo */
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Navigation menu */
@@ -68,7 +85,7 @@ nav {
 
 nav a {
   color: #3E2A1F;
-  font-size: 14px;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -82,7 +99,6 @@ main {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0;
 }
 
 /* General section cards */
@@ -98,6 +114,7 @@ section {
   font-size: 20px;
   text-align: center;
 }
+
 
 /* Call to action buttons */
 .button {
@@ -125,17 +142,17 @@ img {
   border-radius: 8px;
 }
 
-/* Product image size */
-.product-picture {
-  width: 350px;
-  height: 300px;
+.hero img {
+  max-width: 100%;
+  height: 400px;
   object-fit: cover;
 }
 
 /* General article cards */
 article {
   margin-top: 16px;
-  padding: 16px;
+  padding: 18px;
+  border-radius: 8px;
   background-color: #FFF8E7;
   border-left: 4px solid #A66A2C;
 }
@@ -156,39 +173,40 @@ footer {
 /* Product card grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-top: 20px;
 }
 
-/* Shared card styles */
+/* Two product cards per row on tablets */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* One product card per row on phones */
+@media (max-width: 500px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card styles */
 .product-card,
 #gallery,
 #promotions {
   background-color: #FFFDF7;
   border: 1px solid #E8D8C3;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(62, 42, 31, 0.08);
+  box-shadow: 0 8px 20px #2d1e0a;
 }
 
-/* Individual product card */
+/* Product card layout */
 .product-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Card hover shadows */
-.product-card:hover,
-#gallery:hover,
-#promotions:hover {
-  box-shadow: 0 12px 26px rgba(62, 42, 31, 0.14);
-}
-
-/* Product card hover movement */
-.product-card:hover {
-  transform: translateY(-4px);
 }
 
 /* Image inside product cards */
@@ -208,25 +226,16 @@ footer {
   text-align: center;
 }
 
-/* Explore the Bakery section layout */
-section:has(> #gallery) {
+/* Gallery and Promotions section */
+.gallery-promotions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  align-items: stretch;
-}
-
-/* Full-width title and Products section */
-section:has(> #gallery) > h2,
-section:has(> #gallery) > #products {
-  grid-column: 1 / -1;
 }
 
 /* Gallery and Promotions cards */
 #gallery,
 #promotions {
   min-height: 220px;
-  margin-top: 10;
   padding: 24px;
   border-left: 4px solid #A66A2C;
 }
@@ -235,23 +244,6 @@ section:has(> #gallery) > #products {
 #gallery h3,
 #promotions h3 {
   margin-bottom: 12px;
-}
-
-/* View More button in Promotions */
-#promotions .button {
-  margin-top: 16px;
-}
-
-/* Space above Gallery when linked to */
-#gallery {
-  scroll-margin-top: 24px;
-}
-
-/* Tablet layout */
-@media (max-width: 700px) {
-  section:has(> #gallery) {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Mobile layout */
@@ -266,9 +258,132 @@ section:has(> #gallery) > #products {
 }
 
  
-@media (max-width: 800px) {
-  #home {
-    background-image: none;
+
+/* New additions */
+ 
+/* Smooth scrolling when a menu link is clicked */
+html {
+  scroll-behavior: smooth;
+}
+ 
+/* Keep the header and menu at the top while scrolling */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+  padding: 12px 24px;
+  border-radius: 10;
+}
+ 
+ 
+/* Leave space so the header does not cover section titles */
+[id] {
+  scroll-margin-top: 100px;
+}
+ 
+ 
+main {
+  padding: 20px 0;
+}
+ 
+footer h2 {
+  margin-top: 0;
+}
+ 
+/* About section: photo and text side by side */
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+ 
+.about-content img {
+  flex: 300px;
+  max-width: 360px;
+  height: 260px;
+  margin: 0;
+  object-fit: cover;
+}
+ 
+.about-text {
+  flex: 350px;
+}
+ 
+.about-list {
+  margin: 12px;
+  padding-left: 20px;
+}
+ 
+/* Gallery photo grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+ 
+.gallery-grid img {
+  width: 100%;
+  height: 240px;
+  margin: 0;
+  object-fit: cover;
+}
+ 
+/* Two gallery photos per row on tablets */
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+ 
+  .about-content {
+    justify-content: center;
   }
 }
-
+ 
+/* One gallery photo per row on phones */
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+ 
+/* The header gets taller on smaller screens, so leave more space */
+@media (max-width: 950px) {
+  [id] {
+    scroll-margin-top: 140px;
+  }
+}
+ 
+@media (max-width: 560px) {
+  [id] {
+    scroll-margin-top: 185px;
+  }
+}
+ 
+/* Promotions: one box for each offer */
+#promotions h4 {
+  margin: 4px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+}
+ 
+.promo-item {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: #FFF8E7;
+  border: 1px solid #E8D8C3;
+  border-left: 4px solid #A66A2C;
+  border-radius: 6px;
+}
+ 
+.promo-item p {
+  margin: 0;
+}
