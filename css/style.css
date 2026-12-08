@@ -33,7 +33,7 @@ h1 {
 }
 
 h2 {
-  font-size: 26px;
+  font-size: 30px;
 }
 
 h3 {
@@ -111,7 +111,36 @@ section {
 
 /* Hero section */
 .hero {
-  font-size: 20px;
+  font-size: 29px;
+  text-align: center;
+}
+
+/* Hero photo spans the section side to side */
+.hero-photo {
+  position: relative;
+  margin: 0 -24px;
+}
+ 
+.hero-photo img {
+  margin: 0;
+  border-radius: 0;
+}
+ 
+.hero-photo p {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0%;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 50px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px #3E2A1F;
   text-align: center;
 }
 
@@ -137,14 +166,14 @@ img {
   display: block;
   width: 100%;
   max-width: 500px;
-  height: auto;
+  height: 500px;
   margin: 20px auto;
   border-radius: 8px;
 }
 
 .hero img {
   max-width: 100%;
-  height: 400px;
+  height: 460px;
   object-fit: cover;
 }
 
@@ -167,7 +196,13 @@ article {
 
 /* Footer text */
 footer {
-  font-size: 16px;
+  font-size: 18px;
+}
+
+/* Tight spacing between footer lines */
+footer p {
+  margin: 4px 0;
+  line-height: 1.3;
 }
 
 /* Product card grid */
@@ -296,29 +331,14 @@ footer h2 {
   margin-top: 0;
 }
  
-/* About section: photo and text side by side */
-.about-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-}
- 
-.about-content img {
-  flex: 300px;
-  max-width: 360px;
-  height: 260px;
-  margin: 0;
-  object-fit: cover;
-}
- 
-.about-text {
-  flex: 350px;
-}
- 
-.about-list {
-  margin: 12px;
-  padding-left: 20px;
+/* About Us section card */
+.about-card {
+  background-color: #e4dcc5;
+  font-size: 20px;
+  border: 1px solid #E8D8C3;
+  border-left: 4px solid #A66A2C;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px #2d1e0a;
 }
  
 /* Gallery photo grid */
@@ -340,10 +360,6 @@ footer h2 {
 @media (max-width: 700px) {
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
-  }
- 
-  .about-content {
-    justify-content: center;
   }
 }
  
@@ -386,4 +402,19 @@ footer h2 {
  
 .promo-item p {
   margin: 0;
+}
+
+
+/* Smaller caption on phones */
+@media (max-width: 600px) {
+  /* Section padding is 16px on phones */
+  .hero-photo {
+    margin: 0 -16px;
+  }
+
+  .hero-photo p {
+    right: 4%;
+    width: 55%;
+    font-size: 22px;
+  }
 }
